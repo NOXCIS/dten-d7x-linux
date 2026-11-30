@@ -3,12 +3,12 @@
 *.a
 *.so
 *.dylib
-sc1233ctl
-ch567ctl
-dtenctl
-c/sc1233/tests/test_units
-c/sc1233/tests/test_ch567
-c/dtenctl/tests/_frame_gen
+/c/sc1233/sc1233ctl
+/c/sc1233/ch567ctl
+/c/dtenctl/dtenctl
+/c/sc1233/tests/test_units
+/c/sc1233/tests/test_ch567
+/c/dtenctl/tests/_frame_gen
 
 # Rust
 rust/target/

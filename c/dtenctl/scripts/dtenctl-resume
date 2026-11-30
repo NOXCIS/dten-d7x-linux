@@ -1,0 +1,9 @@
+#!/bin/sh
+# systemd-sleep hook (A62 fallback): inventory after resume, no BLSET.
+# Install: /usr/lib/systemd/system-sleep/dtenctl-resume
+case "$1/$2" in
+  post/suspend|post/hibernate|post/hybrid-sleep)
+    /usr/local/bin/dtenctl recover 2>&1 | logger -t dtenctl-resume
+    ;;
+esac
+exit 0
