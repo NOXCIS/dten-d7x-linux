@@ -1,0 +1,10 @@
+[package]
+name = "dten-nv12-prep"
+description = "Port of NV12_CROP_RESIZE + D7XRECTVIDEOBOUNDARY helpers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true

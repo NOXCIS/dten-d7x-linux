@@ -1,0 +1,13 @@
+NOTICE
+======
+
+This repository contains clean-room Linux interop code and documentation for
+DTEN D7X hardware recovered from owned devices.
+
+- Original DTEN / Orbit Windows binaries, OTA packages, and IDA/Ghidra databases
+  are **not** redistributed here.
+- The small `assets/A02_*.bin` files are SC1233 register/setup tables required
+  for radar bring-up. Verify hashes against `assets/SHA256SUMS.txt`. Extract
+  equivalents from your own DTENMotion/OTA image if you prefer not to use these.
+- DTEN, Orbit, and related marks are property of their respective owners.
+  This project is unaffiliated.

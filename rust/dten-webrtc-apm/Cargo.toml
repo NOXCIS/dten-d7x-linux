@@ -1,0 +1,11 @@
+[package]
+name = "dten-webrtc-apm"
+description = "WebRTC AGC/NS stage wrappers matching DTEN audiocfg.ini params"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+dten-audiocfg = { path = "../dten-audiocfg" }
+anyhow.workspace = true

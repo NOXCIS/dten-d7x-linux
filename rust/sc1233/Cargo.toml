@@ -1,0 +1,27 @@
+[package]
+name = "sc1233"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "SC1233 presence-radar transport and CH567 board-MCU control"
+
+[dependencies]
+libc = { workspace = true }
+libloading = { workspace = true }
+clap = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lib]
+name = "sc1233"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sc1233ctl"
+path = "src/bin/sc1233ctl.rs"
+
+[[bin]]
+name = "ch567ctl"
+path = "src/bin/ch567ctl.rs"

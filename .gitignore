@@ -1,0 +1,38 @@
+# Build
+*.o
+*.a
+*.so
+*.dylib
+sc1233ctl
+ch567ctl
+dtenctl
+c/sc1233/tests/test_units
+c/sc1233/tests/test_ch567
+c/dtenctl/tests/_frame_gen
+
+# Rust
+rust/target/
+**/Cargo.lock
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Vendor / RE dumps (never commit)
+*.exe
+*.dll
+*.sys
+*.i64
+*.idb
+*.i64.zip
+out/
+proj/
+*.raw
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*~

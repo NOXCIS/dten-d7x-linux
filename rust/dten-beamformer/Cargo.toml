@@ -1,0 +1,14 @@
+[package]
+name = "dten-beamformer"
+description = "Clean-room port of DTEN Beamformer.dll + CBeamform block buffering"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+
+[dev-dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true

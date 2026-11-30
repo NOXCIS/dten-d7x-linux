@@ -1,0 +1,10 @@
+[package]
+name = "dten-3458"
+description = "DTEN 3458 serial envelope builders (USBOFF/USBON cam/mic rails)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true

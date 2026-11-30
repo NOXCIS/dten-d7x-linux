@@ -1,0 +1,12 @@
+[package]
+name = "dten-cam-pipeline"
+description = "NV12 → optional autoframe crop → encode feed (clean-room, no Windows DLLs)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+dten-autoframe = { path = "../dten-autoframe" }
+dten-nv12-prep = { path = "../dten-nv12-prep" }

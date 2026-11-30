@@ -1,0 +1,216 @@
+{
+  "recipe": [
+    {
+      "host": "BOARD_B",
+      "order": "p0_p1",
+      "ab_ms": 20.0
+    },
+    {
+      "host": "BOARD_A",
+      "order": "p1_p0",
+      "ab_ms": 5.0
+    },
+    {
+      "host": "p0_p1_5",
+      "order": "p0_p1",
+      "ab_ms": 5.0
+    },
+    {
+      "host": "",
+      "order": "p1_p0",
+      "ab_ms": 5.0
+    },
+    {
+      "host": "  board_b ",
+      "order": "p0_p1",
+      "ab_ms": 20.0
+    }
+  ],
+  "pack_write": {
+    "reg": "0x9B",
+    "value": "0x1FFC44",
+    "bytes": [
+      "0x02",
+      "0x00",
+      "0x00",
+      "0x9B",
+      "0x00",
+      "0x1F",
+      "0xFC",
+      "0x44"
+    ]
+  },
+  "pack_read": [
+    {
+      "reg": "0x0F",
+      "bytes": [
+        "0x0B",
+        "0x00",
+        "0x00",
+        "0x0F"
+      ]
+    },
+    {
+      "reg": "0x010000",
+      "bytes": [
+        "0x0B",
+        "0x01",
+        "0x00",
+        "0x00"
+      ]
+    }
+  ],
+  "pack_bulk": {
+    "reg": "0x9B",
+    "payload": [
+      "0xAA",
+      "0xBB",
+      "0xCC"
+    ],
+    "bytes": [
+      "0x02",
+      "0x00",
+      "0x00",
+      "0x9B",
+      "0xAA",
+      "0xBB",
+      "0xCC"
+    ]
+  },
+  "crc": {
+    "ccitt_false_check": {
+      "input": "123456789",
+      "init": "0xFFFF",
+      "expected": "0x29B1"
+    },
+    "window": {
+      "addr": "0x1234",
+      "data": [
+        "0x00",
+        "0x01",
+        "0x02"
+      ]
+    }
+  },
+  "parse": {
+    "frame_len": 52,
+    "peak_offset": 12,
+    "slot_byte_offsets": [
+      2,
+      0,
+      6,
+      4,
+      8
+    ],
+    "default_peak_min": 15,
+    "dists": [
+      "0x0100",
+      "0x0040",
+      "0x0400",
+      "0x0100",
+      "0x0180"
+    ],
+    "cases": [
+      {
+        "name": "person",
+        "peaks": [
+          250000,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": {
+          "person": 1,
+          "valid_slots": 1,
+          "distance": "0x0100",
+          "peak": 53
+        }
+      },
+      {
+        "name": "empty",
+        "peaks": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": {
+          "person": 0,
+          "valid_slots": 0,
+          "distance": 0
+        }
+      },
+      {
+        "name": "low_peak",
+        "peaks": [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": {
+          "person": 0
+        }
+      },
+      {
+        "name": "threshold_peak",
+        "peaks": [
+          100,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": {
+          "person": 1,
+          "distance": "0x0100",
+          "peak": 20
+        }
+      },
+      {
+        "name": "far_slot_invalid",
+        "dists": [
+          "0x2000",
+          "0x0000",
+          "0x0000",
+          "0x0000",
+          "0x0000"
+        ],
+        "peaks": [
+          1000000,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": {
+          "person": 0
+        }
+      },
+      {
+        "name": "best_first_max_peak",
+        "peaks": [
+          100000,
+          1000000,
+          0,
+          0,
+          0
+        ],
+        "expected": {
+          "person": 1,
+          "distance": "0x0040",
+          "peak": 60,
+          "best_slot": 1
+        }
+      }
+    ],
+    "assets": {
+      "crc_20000": "0xCCFD",
+      "crc_30000": "0x10A7",
+      "table_len": 54
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[package]
+name = "dten-mic"
+description = "Userspace UAC1 capture bridge for the DTEN Mic Array 7"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "dten_mic"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dten-mic"
+path = "src/main.rs"
+
+[dependencies]
+alsa.workspace = true
+anyhow.workspace = true
+dten-audio-pipeline = { path = "../dten-audio-pipeline" }
+dten-audiocfg = { path = "../dten-audiocfg" }
+dten-beamformer = { path = "../dten-beamformer" }
+libc.workspace = true
+libusb1-sys.workspace = true
+rusb.workspace = true
+
+[dev-dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true

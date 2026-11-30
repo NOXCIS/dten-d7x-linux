@@ -1,0 +1,13 @@
+[package]
+name = "dten-audiocfg"
+description = "Typed parser for DTEN audiocfg.ini (process_0..process_5 DTAP chain)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+anyhow.workspace = true
+
+[dev-dependencies]

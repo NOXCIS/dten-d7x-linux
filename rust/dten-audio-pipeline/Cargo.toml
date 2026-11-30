@@ -1,0 +1,15 @@
+[package]
+name = "dten-audio-pipeline"
+description = "CProcesser-style DTAP chain wiring for DTEN mic stages"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+dten-audiocfg = { path = "../dten-audiocfg" }
+dten-beamformer = { path = "../dten-beamformer" }
+dten-sbkf = { path = "../dten-sbkf" }
+dten-webrtc-apm = { path = "../dten-webrtc-apm" }
+dten-ains = { path = "../dten-ains" }
+anyhow.workspace = true

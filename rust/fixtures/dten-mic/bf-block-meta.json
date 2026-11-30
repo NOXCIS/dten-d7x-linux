@@ -1,0 +1,9 @@
+{
+  "description": "Synthetic BF block metadata for replay tests; PCM goldens added after D7X soak",
+  "block_frames": 160,
+  "channels": 15,
+  "process_window": 320,
+  "out_samples": 160,
+  "post_gain": 10,
+  "init_focus_radius": 2.0
+}

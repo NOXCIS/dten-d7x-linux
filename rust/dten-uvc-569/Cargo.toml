@@ -1,0 +1,10 @@
+[package]
+name = "dten-uvc-569"
+description = "Optional libusb UVC path notes from UVCDll.dll IDA (kernel UVC preferred)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
